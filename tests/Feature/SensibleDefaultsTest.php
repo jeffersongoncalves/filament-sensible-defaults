@@ -5,8 +5,11 @@ use Filament\Events\ServingFilament;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Pages\Page;
 use Filament\Support\Enums\Width;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 
 it('defaults selects to non-native', function () {
@@ -38,6 +41,19 @@ it('defaults select filters to non-native', function () {
     $filter = SelectFilter::make('status');
 
     expect($filter->isNative())->toBeFalse();
+});
+
+it('keeps a label that matches a lang group file as a string', function () {
+    expect(TextColumn::make('rules')->label('validation')->getLabel())->toBe('validation')
+        ->and(TextInput::make('rules')->label('validation')->getLabel())->toBe('validation')
+        ->and(TextEntry::make('rules')->label('validation')->getLabel())->toBe('validation')
+        ->and(__('validation'))->toBeArray();
+});
+
+it('still translates labels found in the JSON catalog', function () {
+    app('translator')->addLines(['*.Site' => 'Sitio'], 'en');
+
+    expect(TextColumn::make('site')->label('Site')->getLabel())->toBe('Sitio');
 });
 
 it('keeps application configureUsing overrides once Filament is serving', function () {

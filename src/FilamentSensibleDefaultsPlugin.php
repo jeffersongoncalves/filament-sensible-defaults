@@ -16,6 +16,7 @@ use Filament\Support\Components\ComponentManager;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables;
+use Illuminate\Translation\Translator;
 use Illuminate\Validation\ValidationException;
 
 class FilamentSensibleDefaultsPlugin implements Plugin
@@ -210,6 +211,13 @@ class FilamentSensibleDefaultsPlugin implements Plugin
 
     protected function applyTranslateLabels(): void
     {
+        app()->extend('translator', function (mixed $translator) {
+            // ponytail: exact class only, so a custom app/package translator is left alone.
+            return is_object($translator) && $translator::class === Translator::class
+                ? SafeLabelTranslator::from($translator)
+                : $translator;
+        });
+
         $this->configureUsing(Forms\Components\Field::class, function (Forms\Components\Field $field) {
             return $field->translateLabel();
         });
