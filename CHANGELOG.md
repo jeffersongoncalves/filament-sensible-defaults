@@ -2,6 +2,12 @@
 
 All notable changes to `filament-sensible-defaults` will be documented in this file.
 
+## 1.1.2 - 2026-11-29
+
+### Fixed
+
+- `translate_labels` no longer crashes when a label matches a lang group file name (e.g. `'validation'`, or `'Site'` next to `lang/<locale>/site.php` on a case-insensitive filesystem). The label is kept as-is instead of resolving to the whole group array (#43, #46).
+
 ## 1.1.1 - 2026-10-24
 
 ### What's Changed
