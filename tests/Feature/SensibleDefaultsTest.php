@@ -70,7 +70,7 @@ it('registers a validation-error notification renderer on pages once Filament is
     ServingFilament::dispatch();
 
     expect(Page::$reportValidationErrorUsing)->toBeInstanceOf(Closure::class)
-        ->and(Page::$formActionsAreSticky)->toBeFalse();
+        ->and(Page::$areFormActionsSticky)->toBeFalse();
 });
 
 it('keeps an application validation-error renderer once Filament is serving', function () {

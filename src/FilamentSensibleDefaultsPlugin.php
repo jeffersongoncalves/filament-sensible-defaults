@@ -383,7 +383,7 @@ class FilamentSensibleDefaultsPlugin implements Plugin
         // Pages only exist inside a panel, so these statics are set once
         // Filament is serving, without loading the Page class at boot.
         // `??=` keeps a renderer the application registered during boot.
-        // `formActionsAreSticky` is left alone: Filament already defaults it
+        // `areFormActionsSticky` is left alone: Filament already defaults it
         // to false, and re-setting it here would clobber app overrides.
         if ($this->isItemEnabled('page', 'validation_notification')) {
             Filament::serving(function () {
